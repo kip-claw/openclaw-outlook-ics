@@ -1,0 +1,66 @@
+{
+  "id": "outlook-ics-collector",
+  "name": "Outlook ICS Collector",
+  "description": "Read a protected Outlook ICS calendar feed.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "required": [
+      "calendarUrl"
+    ],
+    "properties": {
+      "calendarUrl": {
+        "anyOf": [
+          {
+            "type": "string",
+            "description": "Outlook ICS feed URL."
+          },
+          {
+            "type": "object",
+            "required": [
+              "source",
+              "provider",
+              "id"
+            ],
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Outlook ICS feed URL or protected SecretRef."
+      },
+      "outputTimeZone": {
+        "type": "string",
+        "description": "IANA timezone for returned timestamps; defaults to UTC."
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "configContracts": {
+    "secretInputs": {
+      "paths": [
+        {
+          "path": "calendarUrl",
+          "expected": "string",
+          "ownerKind": "capability"
+        }
+      ]
+    }
+  },
+  "contracts": {
+    "tools": [
+      "outlook_calendar_events"
+    ]
+  }
+}
